@@ -30,7 +30,7 @@ backend/                  esquema, permissões e código de servidor
 Leia [divisão](DIVISAO.md), [cronograma](CRONOGRAMA.md), [fluxo Git](CONTRIBUTING.md) e [requisitos](REQUISITOS.md).
 
 ## Execução
-Na pasta frontend/, executar npm install, npm run dev e abrir http://localhost:3000. Validar com npm run build e npm run check. Na futura publicação Vercel, usar frontend como Root Directory. TanStack Query, Zustand e Back4App seguem pendentes. A base foi implementada com apoio de IA.
+Na pasta frontend/, executar npm install, npm run dev e abrir http://localhost:3000. Validar com npm run build e npm run check. Na futura publicação Vercel, usar frontend como Root Directory.
 
 ## Entrega
 Cada integrante envia no Teams até 29/11/2026 às 23:59: GitHub, URL Vercel, vídeo YouTube com áudio até 3 minutos e PDF de apresentação com requisitos implementados/pendentes e contribuição individual. Apresentação em 30/11 ou 03/12 conforme sorteio.
