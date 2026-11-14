@@ -2,18 +2,18 @@
 
 Equipe: **Luiz, Suellen, Victor e Esther**.
 
-Aplicação para organizar casos, comparar movimentações e encaminhar providências com responsáveis. Esta é a organização inicial da versão acadêmica, preparada por Victor com apoio de IA. Não contém uma aplicação React pronta nem integrações concluídas.
+Aplicação para organizar casos, comparar movimentações e encaminhar providências com responsáveis. Esta é a organização inicial da versão acadêmica, preparada por Victor com apoio de IA. A primeira entrega de interface em Next.js está em frontend/. As integrações ainda não foram concluídas.
 
 ## Estado real
-- Implementado neste commit: estrutura de diretórios, divisão de responsabilidades, cronograma e critérios de entrega.
-- Pendente: React/Next com CSS e Next Router, TanStack Query, Zustand, autenticação Back4App, banco, CRUD de processos e providências, entidades de exibição, testes e publicação.
+- Implementado: planejamento da equipe e primeira entrega de Victor, com Next.js App Router, apresentação, painel, layout, navegação, busca, filtros e estado vazio com dados fictícios.
+- Pendente: telas dos demais integrantes, TanStack Query, Zustand, autenticação Back4App, banco, CRUD de processos e providências, entidades de exibição, testes e publicação.
 - Base anterior de estudo: https://github.com/atlasaqui/caderno-ambar — HTML/CSS/JavaScript e Python/FastAPI/SQLite. Não confundir com esta versão acadêmica.
 
 Os documentos deste primeiro envio estão na raiz. A árvore abaixo é a estrutura planejada para a implementação.
 
 ## Estrutura
 ```text
-frontend/                 aplicação Next.js a implementar
+frontend/                 base Next.js e painel de demonstração
   app/                    rotas; leia o README de cada pasta
   components/             componentes compartilhados
   features/               regras de apresentação por funcionalidade
@@ -30,7 +30,7 @@ backend/                  esquema, permissões e código de servidor
 Leia [divisão](DIVISAO.md), [cronograma](CRONOGRAMA.md), [fluxo Git](CONTRIBUTING.md) e [requisitos](REQUISITOS.md).
 
 ## Execução
-Ainda não há package.json nem aplicação executável neste repositório. O próximo trabalho de Victor é criar a base Next.js e seus providers. Não marcar esse requisito como concluído com este commit organizacional.
+Na pasta frontend/, executar npm install, npm run dev e abrir http://localhost:3000. Validar com npm run build e npm run check. Na futura publicação Vercel, usar frontend como Root Directory. TanStack Query, Zustand e Back4App seguem pendentes. A base foi implementada com apoio de IA.
 
 ## Entrega
 Cada integrante envia no Teams até 29/11/2026 às 23:59: GitHub, URL Vercel, vídeo YouTube com áudio até 3 minutos e PDF de apresentação com requisitos implementados/pendentes e contribuição individual. Apresentação em 30/11 ou 03/12 conforme sorteio.
