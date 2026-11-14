@@ -2,7 +2,7 @@
 
 Equipe: **Luiz, Suellen, Victor e Esther**.
 
-Aplicação para organizar casos, comparar movimentações e encaminhar providências com responsáveis. Esta é a organização inicial da versão acadêmica, preparada por Victor com apoio de IA. A primeira entrega de interface em Next.js está em frontend/. As integrações ainda não foram concluídas.
+Aplicação para organizar casos, comparar movimentações e encaminhar providências com responsáveis. Esta é a organização inicial da versão acadêmica, A primeira entrega de interface em Next.js está em frontend/. As integrações ainda não foram concluídas.
 
 ## Estado real
 - Implementado: planejamento da equipe e primeira entrega de Victor, com Next.js App Router, apresentação, painel, layout, navegação, busca, filtros e estado vazio com dados fictícios.
