@@ -6,9 +6,10 @@ import styles from "./processos.module.css";
 export default function FormularioProcesso() {
     const [numero, setNumero] = useState("");
     const [titulo, setTitulo] = useState("");
-    const [status, setStatus] = useState("");
+    const [status, setStatus] = useState("Em andamento");
     const [descricao, setDescricao] = useState("");
     const [erro, setErro] = useState("");
+    const [sucesso, setSucesso] = useState("");
 
     function enviar(e: RecordingState.FormEvent) {
         e.preventDefault();
