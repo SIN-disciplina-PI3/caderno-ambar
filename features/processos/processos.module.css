@@ -1,0 +1,50 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+    padding: 20px;
+    border: 1px solid #d9c9a8;
+    border-radius: 8px;
+    background: #fffaf0;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: 8px;
+    border: 1px solid #c9b88f;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.erro {
+    color: #b3261e;
+    font-size: 13px;
+}
+
+.botao {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #b7791f;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #975a16;
+}
+
+.sucesso {
+    color: #276749;
+    font-size: 14px;
+}
