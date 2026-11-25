@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Styles from "../../features/processos;processo.module.css";
+import styles from "../../features/processos/processos.module.css";
 
 const processos = [
     { numero: "0001/2026", titulo: "Processo de exemplo 1", status: "Em andamento" },
@@ -8,15 +8,18 @@ const processos = [
 
 export default function ProcessosPage() {
     return (
-        <main>
+        <main className={styles.pagina}>
             <h1>Processos</h1>
-            <p>
-                <Link href="/processos/novo">+ Novo processo</Link>
-            </p>
-            <ul>
+            <Link className={styles.linkAcao} href="/processos/novo">
+                + Novo processo
+            </Link>
+            <ul className={styles.lista}>
                 {processos.map((p) => (
-                    <li key={p.numero}>
-                        {p.numero} — {p.titulo} ({p.status})
+                    <li className={styles.item} key={p.numero}>
+                        <span className={styles.itemTitulo}>
+                            {p.numero} — {p.titulo}
+                        </span>
+                        <span className={styles.status}>{p.status}</span>
                     </li>
                 ))}
             </ul>

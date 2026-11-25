@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "../../features/processos/processos.module.css";
 
 const movimentacoes = [
     {
@@ -17,15 +18,18 @@ const movimentacoes = [
 
 export default function MovimentacoesPage() {
     return (
-        <main>
+        <main className={styles.pagina}>
             <h1>Movimentações</h1>
-            <p>
-                <Link href="/processos">Voltar para processos</Link>
-            </p>
-            <ul>
+            <Link className={styles.linkAcao} href="/processos">
+                Voltar para processos
+            </Link>
+            <ul className={styles.lista}>
                 {movimentacoes.map((m) => (
-                    <li key={m.id}>
-                        {m.data} — Processo {m.processo}: {m.descricao}
+                    <li className={styles.item} key={m.id}>
+                        <span className={styles.itemTitulo}>Processo {m.processo}</span>
+                        <div className={styles.itemInfo}>
+                            {m.data} — {m.descricao}
+                        </div>
                     </li>
                 ))}
             </ul>
