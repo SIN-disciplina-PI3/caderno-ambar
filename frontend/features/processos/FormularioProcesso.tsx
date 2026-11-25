@@ -1,37 +1,42 @@
 "use client";
+import type { FormEvent } from "react";
 
 import { useState } from "react";
+import { office } from "../../lib/office";
 import styles from "./processos.module.css";
 
 export default function FormularioProcesso() {
     const [numero, setNumero] = useState("");
     const [titulo, setTitulo] = useState("");
-    const [status, setStatus] = useState("Em andamento");
-    const [descricao, setDescricao] = useState("");
+    const [tribunal, setTribunal] = useState("tjpe");
+    const [saving, setSaving] = useState(false);
     const [erro, setErro] = useState("");
-    const [sucesso, setSucesso] = useState("");
 
-    function enviar(e: RecordingState.FormEvent) {
+    async function enviar(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        setSucesso("");
+        const org = new URLSearchParams(window.location.search).get("org");
 
         if (!numero.trim() || !titulo.trim()) {
             setErro("Preencha o número e o título do processo");
             return;
         }
         setErro("");
-        console.log({ numero, titulo, status, descricao });
-        setSucesso("Processo validado.");
-        setNumero("");
-        setTitulo("");
-        setDescricao("");
+        setSaving(true);
+        try {
+            await office("casos", { numero, apelido: titulo, tribunal, ...(org && { org: Number(org) }) });
+            window.location.assign("/escritorio");
+        } catch (error) {
+            setErro(error instanceof Error ? error.message : "Não foi possível salvar.");
+        } finally {
+            setSaving(false);
+        }
     }
 
     return (
         <form className={styles.form} onSubmit={enviar}>
             <label className={styles.campo}>
                 Número
-                <input value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="0003/2026" />
+                <input value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="0000000-00.2026.8.17.0000" />
             </label>
 
             <label className={styles.campo}>
@@ -40,23 +45,14 @@ export default function FormularioProcesso() {
             </label>
 
             <label className={styles.campo}>
-                Status
-                <select value={status} onChange={(e) => setStatus(e.target.value)}>
-                    <option>Em andamento</option>
-                    <option>Concluído</option>
-                    <option>Arquivado</option>
+                Tribunal
+                <select value={tribunal} onChange={e => setTribunal(e.target.value)}>
+                    <option value="tjpe">TJPE</option><option value="trt6">TRT-6</option><option value="trf5">TRF-5</option>
                 </select>
             </label>
-
-            <label className={styles.campo}>
-                Descrição
-                <textarea rows={3} value={descricao} onChange={(e) => setDescricao(e.target.value)} />
-            </label>
-
             {erro && <span className={styles.erro}>{erro}</span>}
-            {sucesso && <span className={styles.sucesso}>{sucesso}</span>}
 
-            <button className={styles.botao} type="submit">Salvar processo</button>
+            <button className={styles.botao} type="submit" disabled={saving}>Salvar processo</button>
         </form>
     );
 }

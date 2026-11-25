@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { office } from '../../lib/office';
+import { AccessAside } from "../entrar/AccessAside";
 import Link from 'next/link';
 import styles from '../entrar/entrar.module.css';
 
@@ -9,15 +11,19 @@ export default function RecuperarSenhaPage() {
   const [email, setEmail] = useState('');
   const [aviso, setAviso] = useState('');
 
-  function aoEnviar(evento: FormEvent<HTMLFormElement>) {
+  async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    setAviso(
-      'Se este e-mail estiver cadastrado, enviaremos as instruções para redefinir a senha. O envio real será ligado ao Back4App na próxima etapa.'
-    );
+    try {
+      const result = await office<{ status: string }>('conta/recuperar', { email });
+      setAviso(result.status);
+    } catch (error) {
+      setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+    }
   }
 
   return (
     <main id="conteudo" className={styles.page}>
+      <AccessAside />
       <section className={styles.card}>
         <p className="eyebrow">RECUPERAÇÃO DE ACESSO</p>
         <h1>Recuperar senha</h1>

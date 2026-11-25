@@ -2,23 +2,27 @@
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { office } from '../../lib/office';
+import { AccessAside } from "../entrar/AccessAside";
 import Link from 'next/link';
 import styles from '../entrar/entrar.module.css';
 
 export default function CadastrarPage() {
   const [nome, setNome] = useState('');
+  const [empresa, setEmpresa] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [confirmacao, setConfirmacao] = useState('');
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
 
-  function aoEnviar(evento: FormEvent<HTMLFormElement>) {
+  async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     setAviso('');
 
-    if (senha.length < 8) {
-      setErro('A senha precisa ter pelo menos 8 caracteres.');
+    if (!empresa.trim()) { setErro('Informe o nome do escritório.'); return; }
+    if (senha.length < 10) {
+      setErro('A senha precisa ter pelo menos 10 caracteres.');
       return;
     }
     if (senha !== confirmacao) {
@@ -27,13 +31,19 @@ export default function CadastrarPage() {
     }
 
     setErro('');
-    setAviso(
-      'Dados válidos. A criação real da conta será ligada ao Back4App na próxima etapa.'
-    );
+    try {
+      await office<{ status: string }>('conta/cadastro', { email, senha });
+      const [org] = await office<{ id: number }[]>('contexto');
+      await office('organizacao/nome', { org: org.id, nome: empresa.trim() });
+      window.location.assign('/escritorio');
+    } catch (error) {
+      setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+    }
   }
 
   return (
     <main id="conteudo" className={styles.page}>
+      <AccessAside />
       <section className={styles.card}>
         <p className="eyebrow">ACESSO AO CADERNO</p>
         <h1>Criar conta</h1>
@@ -42,6 +52,7 @@ export default function CadastrarPage() {
         </p>
 
         <form className={styles.form} onSubmit={aoEnviar}>
+          <div className={styles.field}><label htmlFor="empresa">Nome do escritório</label><input id="empresa" autoComplete="organization" required maxLength={120} value={empresa} onChange={e => setEmpresa(e.target.value)} /></div>
           <div className={styles.field}>
             <label htmlFor="nome">Nome</label>
             <input

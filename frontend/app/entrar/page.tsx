@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { office } from '../../lib/office';
+import { AccessAside } from "./AccessAside";
 import Link from 'next/link';
 import styles from './entrar.module.css';
 
@@ -10,15 +12,19 @@ export default function EntrarPage() {
   const [senha, setSenha] = useState('');
   const [aviso, setAviso] = useState('');
 
-  function aoEnviar(evento: FormEvent<HTMLFormElement>) {
+  async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    setAviso(
-      'Formulário preenchido corretamente. A autenticação com o Back4App será ligada na próxima etapa.'
-    );
+    try {
+      await office<{ status: string }>('conta/login', { email, senha });
+      window.location.assign('/escritorio');
+    } catch (error) {
+      setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+    }
   }
 
   return (
     <main id="conteudo" className={styles.page}>
+      <AccessAside />
       <section className={styles.card}>
         <p className="eyebrow">NOVA CONTA</p>
         <h1>Entrar</h1>

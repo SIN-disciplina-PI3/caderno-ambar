@@ -2,21 +2,24 @@
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { office } from '../../lib/office';
+import { AccessAside } from "../entrar/AccessAside";
 import Link from 'next/link';
 import styles from '../entrar/entrar.module.css';
 
 export default function RedefinirSenhaPage() {
+  const [token, setToken] = useState('');
   const [novaSenha, setNovaSenha] = useState('');
   const [confirmacao, setConfirmacao] = useState('');
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
 
-  function aoEnviar(evento: FormEvent<HTMLFormElement>) {
+  async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     setAviso('');
 
-    if (novaSenha.length < 8) {
-      setErro('A senha precisa ter pelo menos 8 caracteres.');
+    if (novaSenha.length < 10) {
+      setErro('A senha precisa ter pelo menos 10 caracteres.');
       return;
     }
     if (novaSenha !== confirmacao) {
@@ -25,13 +28,17 @@ export default function RedefinirSenhaPage() {
     }
 
     setErro('');
-    setAviso(
-      'Senha válida. A troca real será ligada ao Back4App na próxima etapa.'
-    );
+    try {
+      const result = await office<{ status: string }>('conta/redefinir', { senha: novaSenha, token: new URLSearchParams(window.location.search).get('token') || token });
+      setAviso(result.status);
+    } catch (error) {
+      setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+    }
   }
 
   return (
     <main id="conteudo" className={styles.page}>
+      <AccessAside />
       <section className={styles.card}>
         <p className="eyebrow">RECUPERAÇÃO DE ACESSO</p>
         <h1>Nova senha</h1>
@@ -40,6 +47,7 @@ export default function RedefinirSenhaPage() {
         </p>
 
         <form className={styles.form} onSubmit={aoEnviar}>
+          <div className={styles.field}><label htmlFor="token">Código de recuperação</label><input id="token" value={token} onChange={e => setToken(e.target.value)} /></div>
           <div className={styles.field}>
             <label htmlFor="nova-senha">Nova senha</label>
             <input
