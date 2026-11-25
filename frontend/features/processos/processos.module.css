@@ -48,3 +48,21 @@
     color: #276749;
     font-size: 14px;
 }
+
+.pagina {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.linkAcao {
+    display: inlin-block;
+    margin-bottom: 16px;
+    color: #975a16;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.linkAcao:hover {
+    text-decoration: underline;
+}

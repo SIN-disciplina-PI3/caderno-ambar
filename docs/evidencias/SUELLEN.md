@@ -31,4 +31,14 @@
   2. Abrir http://localhost:3000/processos
   3. Abrir http://localhost:3000/processos/novo, enviar vazio e depois preenchido
 
- v
+ ## 21/11/2026
+- Commit/PR: PREENCHER hash (git log --oneline -3). PR da feat/suellen aberto, aguardando revisão.
+- Arquivos: frontend/app/movimentacoes/page.tsx
+- O que fiz:
+  - Tela /movimentacoes com 2 movimentações fictícias fixas e link de volta para processos.
+  - Atualizei a branch com a main (merge), que trouxe a base de Query e Zustand de Victor. Rodei npm install para pegar as dependências novas.
+- Como testei: npm run dev dentro de frontend/, abri /movimentacoes.
+- Resultado: PASSOU. A página abriu com o layout do Victor e mostrou as duas movimentações.
+- Observação: título e link ficam colados na borda esquerda, falta margem. Fica para ajustar com CSS próprio.
+- Falta fazer: editar e excluir processo, schema/permissões/seeds no Back4App, usar TanStack Query e Zustand na parte de processos, ligar movimentações ao banco, CSS.
+- Revisão: pendente
