@@ -1,0 +1,113 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+    padding: 20px;
+    border: 1px solid #d9c9a8;
+    border-radius: 8px;
+    background: #fffaf0;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: 8px;
+    border: 1px solid #c9b88f;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.erro {
+    color: #b3261e;
+    font-size: 13px;
+}
+
+.botao {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #b7791f;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #975a16;
+}
+
+.sucesso {
+    color: #276749;
+    font-size: 14px;
+}
+
+.pagina {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.linkAcao {
+    display: inlin-block;
+    margin-bottom: 16px;
+    color: #975a16;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.linkAcao:hover {
+    text-decoration: underline;
+}
+
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.item {
+    padding: 12px 16px;
+    border: 1px solid #d9c9a8;
+    border-radius: 8px;
+    background: #fffaf0;
+}
+
+.itemTitulo {
+    font-weight: 600;
+}
+
+.itemInfo {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #5c5240;
+}
+
+.status {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ecdcb5;
+    font-size: 12px;
+    font-weight: 600;
+}
+.pagina { max-width:920px; padding:clamp(24px,5vw,60px) 20px; }
+.pagina h1 { margin:14px 0; }
+.linkAcao { display:inline-flex; align-items:center; min-height:44px; }
+.form { max-width:none; padding:clamp(18px,4vw,34px); border:1px solid #d9d5c8; border-radius:0; background:#fffdf7; margin-top:24px; }
+.campo input,.campo select,.campo textarea { width:100%; max-width:none; min-height:44px; border-color:#d4cebd; border-radius:0; background:#fff; }
+.botao { background:#243f34; min-height:44px; border-radius:0; }
+.botao:hover { background:#355749; }
+.item { border:0; border-bottom:1px solid #d9d5c8; border-radius:0; background:transparent; padding:18px 0; }
+.lista { gap:0; border-top:1px solid #d9d5c8; }
