@@ -1,0 +1,18 @@
+diff --git a/backend/equipes.py b/backend/equipes.py
+index 5d2dfb7..609a7dc 100644
+--- a/backend/equipes.py
++++ b/backend/equipes.py
+@@ -236,7 +236,12 @@ class Equipes(Caderno):
+     def detalhe(self, usuario, id):
+         with self.conexao() as db:
+             self.caso(db,usuario,id)
+-            return {'versoes':[dict(r) for r in db.execute('SELECT * FROM versoes WHERE caso=? ORDER BY id DESC LIMIT 100',(id,))],
++            return {'acoes':[dict(r) for r in db.execute(
++                        """SELECT a.id, a.instante, a.acao, u.email FROM auditoria a
++                           LEFT JOIN usuarios u ON u.id=a.usuario
++                           WHERE a.caso=? AND a.org=(SELECT org FROM casos WHERE id=?)
++                           ORDER BY a.id DESC LIMIT 100""",(id,id))],
++                    'versoes':[dict(r) for r in db.execute('SELECT * FROM versoes WHERE caso=? ORDER BY id DESC LIMIT 100',(id,))],
+                     'conferencias':[dict(r) for r in db.execute('SELECT f.*,u.email FROM conferencias f JOIN versoes v ON v.id=f.versao JOIN usuarios u ON u.id=f.usuario WHERE v.caso=? ORDER BY f.id DESC',(id,))]}
+ 
+     def membros(self, usuario, org):
