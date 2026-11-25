@@ -42,3 +42,25 @@
 - Observação: título e link ficam colados na borda esquerda, falta margem. Fica para ajustar com CSS próprio.
 - Falta fazer: editar e excluir processo, schema/permissões/seeds no Back4App, usar TanStack Query e Zustand na parte de processos, ligar movimentações ao banco, CSS.
 - Revisão: pendente
+
+## 24/11/2026
+- Commit/PR: PREENCHER hash (pega com `git log --oneline -3`). PR da feat/suellen continua aberto, esperando revisão.
+- Arquivos mexidos:
+  - frontend/app/processos/page.tsx
+  - frontend/app/movimentacoes/page.tsx
+  - frontend/features/processos/processos.module.css
+- O que fiz:
+  - Estilizei a lista de processos: cada processo virou um card, com o status numa etiqueta.
+  - Estilizei a tela de movimentações com os mesmos cards.
+  - Reaproveitei o CSS module do formulário e só acrescentei classes novas (.pagina, .linkAcao, .lista, .item, .itemTitulo, .itemInfo, .status). Não mexi no globals.css do Victor.
+  - Resolvi o título e o link colados na borda esquerda, que apareciam nas duas telas.
+- Perrengues do dia e como resolvi:
+  1. O estilo não aparecia. O `Select-String` mostrou que só metade do bloco de CSS tinha funcionado (.pagina e .linkAcao, sem .lista, .item e .status). Tive que prucrar onde foi o erro para ajustar.
+  2. O `Select-String` deu "caminho não existe" porque eu estava na raiz e usei o caminho sem `frontend\`. vou passar a usar o caminho completo quando estiver na raiz.
+- Como testei:
+  1. npm run dev dentro de frontend/
+  2. Abri /processos, /movimentacoes e /processos/novo
+- Resultado:
+  - /processos: PREENCHER (passou / não passou)
+  - /movimentacoes: PREENCHER (passou / não passou)
+  - /processos/novo (o formulário usa o mesmo CSS, só conferi se não mudou): PREENCHER
