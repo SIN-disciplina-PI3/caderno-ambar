@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Styles from "../../features/processos;processo.module.css";
 
 const processos = [
     { numero: "0001/2026", titulo: "Processo de exemplo 1", status: "Em andamento" },
