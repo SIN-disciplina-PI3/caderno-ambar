@@ -1,0 +1,14 @@
+[
+    {
+        "numero": "0001/2026",
+        "titulo": "Processo de exemplo 1",
+        "status": "Em andamento",
+        "descricao": "Dado fictício para demonstração"
+    },
+    {
+        "numero": "0002/2026",
+        "titulo": "Processo de exemplo 2",
+        "status": "Concluído",
+        "descricao": "Dado fictício para demonstração"
+    }
+]
