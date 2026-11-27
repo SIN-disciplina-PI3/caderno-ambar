@@ -15,9 +15,11 @@ export default function CadastrarPage() {
   const [confirmacao, setConfirmacao] = useState('');
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
+  const [ocupado, setOcupado] = useState(false);
 
   async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (ocupado) return;
     setAviso('');
 
     if (!empresa.trim()) { setErro('Informe o nome do escritório.'); return; }
@@ -31,13 +33,13 @@ export default function CadastrarPage() {
     }
 
     setErro('');
+    setOcupado(true);
     try {
-      await office<{ status: string }>('conta/cadastro', { email, senha });
-      const [org] = await office<{ id: number }[]>('contexto');
-      await office('organizacao/nome', { org: org.id, nome: empresa.trim() });
+      await office<{ status: string }>('conta/cadastro', { email, senha, nome, empresa });
       window.location.assign('/escritorio');
     } catch (error) {
       setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+      setOcupado(false);
     }
   }
 
@@ -101,8 +103,8 @@ export default function CadastrarPage() {
             />
           </div>
 
-          <button className={styles.submit} type="submit">
-            Criar conta <span aria-hidden="true">↗</span>
+          <button className={styles.submit} type="submit" disabled={ocupado}>
+            {ocupado ? 'Criando conta…' : 'Criar conta'} <span aria-hidden="true">↗</span>
           </button>
         </form>
 

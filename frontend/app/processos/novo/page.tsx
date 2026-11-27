@@ -7,7 +7,7 @@ export default function NovoProcessoPage() {
     <Link className={styles.linkAcao} href="/escritorio">← Voltar ao escritório</Link>
     <p className="eyebrow">CARTEIRA DO ESCRITÓRIO</p>
     <h1>Novo processo</h1>
-    <p>Informe o número CNJ e o tribunal para adicionar o processo à carteira.</p>
+    <p>Informe o número de referência, o título e a situação. Use dados fictícios para a apresentação.</p>
     <FormularioProcesso />
   </main>;
 }
