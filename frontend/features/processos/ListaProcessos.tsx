@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import styles from "./processos.module.css";
 import { useExcluirProcesso, useProcessos } from "./hooks";
 
@@ -20,6 +21,9 @@ export default function ListaProcessos() {
                     </span>
                     <span className={styles.status}>{p.status}</span>
                     <div>
+                        <Link className={styles.linkAcao} href={`/processos/${p.id}/editar`}>
+                            Editar
+                        </Link>{" "}
                         <button
                             className={styles.botao}
                             type="button"
