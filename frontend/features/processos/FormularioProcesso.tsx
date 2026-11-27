@@ -1,30 +1,33 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./processos.module.css";
+import { useCriarProcesso } from "./hooks";
 
 export default function FormularioProcesso() {
+    const router = useRouter();
+    const criar = useCriarProcesso();
+
     const [numero, setNumero] = useState("");
     const [titulo, setTitulo] = useState("");
     const [status, setStatus] = useState("Em andamento");
     const [descricao, setDescricao] = useState("");
     const [erro, setErro] = useState("");
-    const [sucesso, setSucesso] = useState("");
 
-    function enviar(e: RecordingState.FormEvent) {
+    function enviar(e: React.FormEvent) {
         e.preventDefault();
-        setSucesso("");
 
         if (!numero.trim() || !titulo.trim()) {
-            setErro("Preencha o número e o título do processo");
+            setErro("Preencha o número e o título do processo.");
             return;
         }
+
         setErro("");
-        console.log({ numero, titulo, status, descricao });
-        setSucesso("Processo validado.");
-        setNumero("");
-        setTitulo("");
-        setDescricao("");
+        criar.mutate(
+            { numero: numero.trim(), titulo: titulo.trim(), status, descricao },
+            { onSuccess: () => router.push("/processos") }
+        );
     }
 
     return (
@@ -54,9 +57,11 @@ export default function FormularioProcesso() {
             </label>
 
             {erro && <span className={styles.erro}>{erro}</span>}
-            {sucesso && <span className={styles.sucesso}>{sucesso}</span>}
+            {criar.isError && <span className={styles.erro}>Não foi possível salvar o processo.</span>}
 
-            <button className={styles.botao} type="submit">Salvar processo</button>
+            <button className={styles.botao} type="submit" disabled={criar.isPending}>
+                {criar.isPending ? "Salvando..." : "Salvar processo"}
+            </button>
         </form>
     );
 }
