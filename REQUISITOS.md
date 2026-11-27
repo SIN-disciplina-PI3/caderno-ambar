@@ -3,7 +3,7 @@
 Revisão de 27/11/2026. Marcação indica implementação verificada, não envio no Teams.
 
 - [x] Next.js/React, CSS e Next Link/Router.
-- [x] Telas e commits reais de Luiz, Suellen, Victor e Esther integrados.
+- [x] Telas e commits reais de Luiz, Suellen, Victor e Ester integrados.
 - [x] TanStack Query para dados e mutations.
 - [x] Zustand para busca/filtros.
 - [x] Cadastro, login e logout Back4App.

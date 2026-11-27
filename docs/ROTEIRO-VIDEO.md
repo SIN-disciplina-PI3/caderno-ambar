@@ -4,7 +4,7 @@ Abra o site e Database do Back4App antes de gravar. Oculte chaves, senhas e noti
 
 | Tempo | Tela e fala |
 |---|---|
-| 0:00–0:20 | “Somos Luiz, Suellen, Victor e Esther. O Caderno Âmbar organiza processos e providências. Usamos Next.js, TanStack Query, Zustand e Back4App.” |
+| 0:00–0:20 | “Somos Luiz, Suellen, Victor e Ester. O Caderno Âmbar organiza processos e providências. Usamos Next.js, TanStack Query, Zustand e Back4App.” |
 | 0:20–0:35 | Entre sem exibir senha. Mostre os dois processos iniciais e resumo. |
 | 0:35–1:00 | Crie DEMO-VIDEO, título Revisão de documento para apresentação. Recarregue e mostre persistência. |
 | 1:00–1:20 | No Database, classe Processo, mostre a linha. Edite o título no app e atualize o Database mostrando a mudança. |

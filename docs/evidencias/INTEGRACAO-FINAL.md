@@ -6,7 +6,7 @@ Site: https://caderno-ambar-pi3.vercel.app
 
 PR: https://github.com/SIN-disciplina-PI3/caderno-ambar/pull/5
 
-Branch: feat/entrega-final-back4app. Os merges preservam as contribuições recentes de Esther (67b1442) e Suellen (3441d9f), além da base já integrada de Luiz e Victor. A main não foi alterada por esta entrega.
+Branch: feat/entrega-final-back4app. Os merges preservam as contribuições recentes de Ester (67b1442) e Suellen (3441d9f), além da base já integrada de Luiz e Victor. A main não foi alterada por esta entrega.
 
 Back4App: aplicativo Caderno Ambar - Projeto Final, plano gratuito. As seis classes possuem pelo menos dois exemplos fictícios na conta de demonstração. As credenciais dessa conta ficam somente no arquivo local output/acesso-demonstracao.json, ignorado pelo Git.
 

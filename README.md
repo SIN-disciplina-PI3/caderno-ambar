@@ -2,7 +2,7 @@
 
 Aplicação acadêmica para cadastrar processos, organizar providências e registrar comentários. Os registros ficam no **Back4App**, com acesso privado por conta.
 
-**Equipe: Luiz, Suellen, Victor e Esther.**
+**Equipe: Luiz, Suellen, Victor e Ester.**
 
 **Site publicado:** https://caderno-ambar-pi3.vercel.app
 
@@ -82,7 +82,7 @@ Os exemplos têm ACL privada. Um usuário não lê nem altera registros de outro
 | **Victor** | Identidade, layout, apresentação, painel, TanStack Query/Zustand, integração geral, categorias e preparação do Back4App |
 | **Luiz** | Telas de acesso, cadastro e recuperação e integração das telas de autenticação |
 | **Suellen** | Telas, formulários, lista e hooks do CRUD de processos, edição/exclusão, movimentações e seeds |
-| **Esther** | Telas, formulários, hooks e cliente de providências e comentários |
+| **Ester** | Telas, formulários, hooks e cliente de providências e comentários |
 
 A integração substitui armazenamento em memória e proxy Python pelos endpoints Back4App, preservando commits das contribuições. Consulte Git e docs/evidencias/.
 

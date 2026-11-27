@@ -5,7 +5,7 @@
 1. **Processos em memória:** lista e formulários agora gravam no Back4App. Recarregar mantém os dados.
 2. **Sessão incompatível:** telas usam sessão Parse em cookie HttpOnly. O navegador não recebe Master Key nem sessionToken em JSON.
 3. **Dependência Python local:** endpoints acadêmicos executam no Next.js, sem servidor Python no computador de Victor.
-4. **Providências e comentários:** cliente de Esther usa endpoints autenticados do mesmo site e vínculos da conta atual.
+4. **Providências e comentários:** cliente de Ester usa endpoints autenticados do mesmo site e vínculos da conta atual.
 5. **Referências:** categorias, responsáveis e movimentações consultam classes reais, com dois exemplos por classe.
 6. **Permissões:** API verifica dono. Back4App força ACL privada e valida campos via Cloud Code, inclusive em chamadas diretas.
 7. **Experiência:** formulários mostram erro, carregamento e estado de envio. Apresentação distingue treino e escritório persistente.
