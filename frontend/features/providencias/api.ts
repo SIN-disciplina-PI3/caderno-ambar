@@ -6,50 +6,7 @@ import type {
   StatusProvidencia,
 } from './tipos';
 
-// Variáveis públicas (.env.local). Nunca usar a master key no navegador.
-const SERVER = process.env.NEXT_PUBLIC_BACK4APP_SERVER_URL ?? 'https://parseapi.back4app.com';
-const APP_ID = process.env.NEXT_PUBLIC_BACK4APP_APP_ID ?? '';
-const JS_KEY = process.env.NEXT_PUBLIC_BACK4APP_JS_KEY ?? '';
-
-/**
- * Lê o token de sessão do usuário logado.
- * Funciona com o SDK do Parse (Parse.User.logIn guarda o usuário no localStorage).
- * Se o login do Luiz guardar o token em outra chave, ajuste aqui.
- */
-function tokenDeSessao(): string | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const direto = window.localStorage.getItem('caderno-ambar:sessionToken');
-    if (direto) return direto;
-    const salvo = window.localStorage.getItem(`Parse/${APP_ID}/currentUser`);
-    if (salvo) return (JSON.parse(salvo) as { sessionToken?: string }).sessionToken ?? null;
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-async function requisicao<T>(caminho: string, metodo = 'GET', corpo?: unknown): Promise<T> {
-  const headers: Record<string, string> = {
-    'X-Parse-Application-Id': APP_ID,
-    'X-Parse-Javascript-Key': JS_KEY,
-    'Content-Type': 'application/json',
-  };
-  const token = tokenDeSessao();
-  if (token) headers['X-Parse-Session-Token'] = token;
-
-  const resposta = await fetch(`${SERVER}${caminho}`, {
-    method: metodo,
-    headers,
-    body: corpo === undefined ? undefined : JSON.stringify(corpo),
-  });
-  const dados = await resposta.json().catch(() => ({}));
-  if (!resposta.ok) {
-    const mensagem = (dados as { error?: string }).error;
-    throw new Error(mensagem ?? `Erro ${resposta.status} ao acessar o servidor`);
-  }
-  return dados as T;
-}
+import { requisicao } from "../../lib/back4app";
 
 const ponteiro = (className: string, objectId: string) => ({ __type: 'Pointer', className, objectId });
 const consulta = (where: object) => encodeURIComponent(JSON.stringify(where));

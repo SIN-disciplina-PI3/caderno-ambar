@@ -10,14 +10,20 @@ import styles from '../entrar/entrar.module.css';
 export default function RecuperarSenhaPage() {
   const [email, setEmail] = useState('');
   const [aviso, setAviso] = useState('');
+  const [ocupado, setOcupado] = useState(false);
 
   async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (ocupado) return;
+    setOcupado(true);
+    setAviso('');
     try {
       const result = await office<{ status: string }>('conta/recuperar', { email });
       setAviso(result.status);
     } catch (error) {
       setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+    } finally {
+      setOcupado(false);
     }
   }
 
@@ -44,8 +50,8 @@ export default function RecuperarSenhaPage() {
             />
           </div>
 
-          <button className={styles.submit} type="submit">
-            Enviar instruções <span aria-hidden="true">↗</span>
+          <button className={styles.submit} type="submit" disabled={ocupado}>
+            {ocupado ? 'Enviando…' : 'Enviar instruções'} <span aria-hidden="true">↗</span>
           </button>
         </form>
 

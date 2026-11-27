@@ -1,5 +1,6 @@
 'use client';
 
+import ProtectedArea from "../components/ProtectedArea";
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useStore } from 'zustand';
@@ -21,7 +22,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PanelContext.Provider value={panelStore}>{children}</PanelContext.Provider>
+      <PanelContext.Provider value={panelStore}><ProtectedArea>{children}</ProtectedArea></PanelContext.Provider>
     </QueryClientProvider>
   );
 }

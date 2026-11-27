@@ -1,58 +1,29 @@
 "use client";
-import type { FormEvent } from "react";
-
-import { useState } from "react";
-import { office } from "../../lib/office";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./processos.module.css";
-
+import { useCriarProcesso } from "./hooks";
 export default function FormularioProcesso() {
-    const [numero, setNumero] = useState("");
-    const [titulo, setTitulo] = useState("");
-    const [tribunal, setTribunal] = useState("tjpe");
-    const [saving, setSaving] = useState(false);
-    const [erro, setErro] = useState("");
-
-    async function enviar(e: FormEvent<HTMLFormElement>) {
-        e.preventDefault();
-        const org = new URLSearchParams(window.location.search).get("org");
-
-        if (!numero.trim() || !titulo.trim()) {
-            setErro("Preencha o número e o título do processo");
-            return;
-        }
-        setErro("");
-        setSaving(true);
-        try {
-            await office("casos", { numero, apelido: titulo, tribunal, ...(org && { org: Number(org) }) });
-            window.location.assign("/escritorio");
-        } catch (error) {
-            setErro(error instanceof Error ? error.message : "Não foi possível salvar.");
-        } finally {
-            setSaving(false);
-        }
-    }
-
-    return (
-        <form className={styles.form} onSubmit={enviar}>
-            <label className={styles.campo}>
-                Número
-                <input value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="0000000-00.2026.8.17.0000" />
-            </label>
-
-            <label className={styles.campo}>
-                Título
-                <input value={titulo} onChange={(e) => setTitulo(e.target.value)} />
-            </label>
-
-            <label className={styles.campo}>
-                Tribunal
-                <select value={tribunal} onChange={e => setTribunal(e.target.value)}>
-                    <option value="tjpe">TJPE</option><option value="trt6">TRT-6</option><option value="trf5">TRF-5</option>
-                </select>
-            </label>
-            {erro && <span className={styles.erro}>{erro}</span>}
-
-            <button className={styles.botao} type="submit" disabled={saving}>Salvar processo</button>
-        </form>
-    );
+  const router = useRouter();
+  const criar = useCriarProcesso();
+  const [numero, setNumero] = useState("");
+  const [titulo, setTitulo] = useState("");
+  const [status, setStatus] = useState("Em andamento");
+  const [descricao, setDescricao] = useState("");
+  const [erro, setErro] = useState("");
+  function enviar(e: FormEvent) {
+    e.preventDefault();
+    if (!numero.trim() || !titulo.trim()) { setErro("Preencha o número e o título."); return; }
+    setErro("");
+    criar.mutate({ numero: numero.trim(), titulo: titulo.trim(), status, descricao }, { onSuccess: () => router.push("/processos") });
+  }
+  return <form className={styles.form} onSubmit={enviar}>
+    <label className={styles.campo}>Número<input required maxLength={80} value={numero} onChange={e => setNumero(e.target.value)} placeholder="DEMO-001 ou número do processo" /></label>
+    <label className={styles.campo}>Título<input required maxLength={160} value={titulo} onChange={e => setTitulo(e.target.value)} /></label>
+    <label className={styles.campo}>Situação<select value={status} onChange={e => setStatus(e.target.value)}><option>Em andamento</option><option>Aguardando revisão</option><option>Concluído</option></select></label>
+    <label className={styles.campo}>Descrição<textarea maxLength={3000} value={descricao} onChange={e => setDescricao(e.target.value)} /></label>
+    {(erro || criar.error) && <p role="alert" className={styles.erro}>{erro || criar.error?.message}</p>}
+    <button className={styles.botao} disabled={criar.isPending}>{criar.isPending ? "Salvando…" : "Salvar processo"}</button>
+  </form>;
 }
+

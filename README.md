@@ -1,37 +1,102 @@
-# Caderno Âmbar — Projeto Final
+# Caderno Âmbar
 
-Equipe: **Luiz, Suellen, Victor e Esther**.
+Aplicação acadêmica para cadastrar processos, organizar providências e registrar comentários. Os registros ficam no **Back4App**, com acesso privado por conta.
 
-Aplicação para organizar casos, comparar movimentações e encaminhar providências com responsáveis. A versão acadêmica em Next.js está em frontend/. O painel consulta uma API de demonstração; Back4App e CRUD persistente ainda não foram concluídos.
+**Equipe: Luiz, Suellen, Victor e Esther.**
 
-## Estado real
-- Implementado: planejamento, base Next.js e segunda entrega de Victor: painel com TanStack Query, API fictícia de leitura, atualização manual, estados de carregamento/erro/vazio e busca/filtros globais com Zustand. Build e testes manuais validados em 18/11/2026.
-- Pendente: integrar as contribuições dos demais integrantes (PR #1 de Suellen aberto com erro de tipo identificado), autenticação Back4App, banco, CRUD de processos e providências, entidades adicionais, testes de integração e publicação.
-- Evidências da entrega 2 e revisão: [VICTOR_ENTREGA_2.md](VICTOR_ENTREGA_2.md).
-- Base anterior de estudo: https://github.com/atlasaqui/caderno-ambar — HTML/CSS/JavaScript e Python/FastAPI/SQLite. Não confundir com esta versão acadêmica.
+## Funcionalidades
 
-Os documentos deste primeiro envio estão na raiz. A árvore abaixo é a estrutura planejada para a implementação.
+- Cadastro, login, logout e solicitação de recuperação de senha pelo Parse/Back4App.
+- CRUD completo de **Processo** e **Providencia**, com gravação real no banco.
+- Exibição de **Categoria**, **Responsavel**, **Movimentacao** e **Comentario**.
+- Dois objetos fictícios de cada classe na conta de demonstração.
+- TanStack Query para consultas, mutations e invalidação após alterações.
+- Zustand para busca e filtros globais. Navegação com Next Link e Next Router.
+- Sessão em cookie HttpOnly, ACL por dono, permissões de classe e Cloud Code.
 
-## Estrutura
-```text
-frontend/                 base Next.js e painel de demonstração
-  app/                    rotas; leia o README de cada pasta
-  components/             componentes compartilhados
-  features/               regras de apresentação por funcionalidade
-  lib/                    cliente Back4App e TanStack Query
-  stores/                 estado global Zustand
-backend/                  esquema, permissões e código de servidor
-  schema/                 classes e campos Back4App
-  cloud/                  validações/regras Cloud Code, se necessárias
-  seeds/                  dois registros fictícios por entidade
-  tests/                  verificações de regras e acesso
- docs/                    divisão, cronograma, requisitos e evidências
-```
+O painel /painel é um treino independente. O escritório /escritorio usa dados persistidos. Esta versão acadêmica **não consulta tribunais, não calcula prazos legais e não compartilha carteiras entre contas**. O projeto Python anterior é uma implementação separada.
 
-Leia [divisão](DIVISAO.md), [cronograma](CRONOGRAMA.md), [fluxo Git](CONTRIBUTING.md) e [requisitos](REQUISITOS.md).
+## Tecnologias
 
-## Execução
-Na pasta frontend/, executar npm install, npm run dev e abrir http://localhost:3000. Validar com npm run build e npm run check. Na futura publicação Vercel, usar frontend como Root Directory.
+Next.js 15, React 18, TypeScript, CSS, TanStack Query 5, Zustand 5 e Parse/Back4App com Cloud Code JavaScript. O navegador chama as rotas /api do Next, que validam a sessão e acessam o Back4App.
 
-## Entrega
-Cada integrante envia no Teams até 29/11/2026 às 23:59: GitHub, URL Vercel, vídeo YouTube com áudio até 3 minutos e PDF de apresentação com requisitos implementados/pendentes e contribuição individual. Apresentação em 30/11 ou 03/12 conforme sorteio.
+## Executar no VS Code
+
+1. Abra a raiz deste repositório.
+2. Copie frontend/.env.example para frontend/.env.local e preencha as variáveis privadas do seu aplicativo Back4App.
+3. No terminal:
+
+~~~powershell
+cd frontend
+npm ci
+npm run dev
+~~~
+
+Abra http://localhost:3000. Crie sua conta em /cadastrar. Contas novas começam vazias. Os exemplos iniciais pertencem à conta de demonstração.
+
+~~~powershell
+npm run check
+npm run build
+~~~
+
+## Preparar o banco
+
+O aplicativo da entrega já foi provisionado. Para preparar **outro** Back4App:
+
+1. Crie um backend gratuito e preencha frontend/.env.local.
+2. Na raiz, execute `node backend/preparar-back4app.mjs`. Esse comando administrativo cria classes, permissões e dois registros por entidade. As credenciais fictícias ficam em output/acesso-demonstracao.json, ignorado pelo Git.
+3. Publique backend/cloud/main.js como cloud/main.js no Cloud Code. Salve no editor antes de clicar em Deploy.
+4. Execute `node backend/testar-regras-cloud.mjs` para confirmar versão e regras pela API.
+5. A Master Key serve somente à preparação administrativa. Não a envie ao GitHub, navegador ou Vercel.
+
+Os exemplos têm ACL privada. Um usuário não lê nem altera registros de outro. Use somente dados fictícios.
+
+## Estrutura para estudar
+
+| Caminho | Responsabilidade |
+|---|---|
+| frontend/app/ | Páginas Next e endpoints |
+| frontend/app/api/escritorio/[...path]/route.ts | Cadastro, login, sessão, logout e recuperação |
+| frontend/app/api/back4app/[...path]/route.ts | Operações permitidas sobre as seis classes |
+| frontend/lib/back4app-server.ts | Conexão privada ao Parse, cookie e erros |
+| frontend/lib/back4app.ts | Cliente do navegador para a API local |
+| frontend/features/processos/ | Formulários, lista e mutations de processos |
+| frontend/features/providencias/ | Providências e comentários |
+| frontend/components/ | Proteção visual de acesso e listas de referência |
+| frontend/stores/ | Busca/filtros globais com Zustand |
+| backend/preparar-back4app.mjs | Schema, permissões e dados iniciais |
+| backend/cloud/main.js | Validação, propriedade e ACL no próprio Back4App |
+| backend/testar-*.mjs | Testes contra a integração real |
+| docs/ | Guia da entrega, responsabilidades e evidências |
+
+## Participação da equipe
+
+| Integrante | Contribuições reunidas nesta versão |
+|---|---|
+| **Victor** | Identidade, layout, apresentação, painel, TanStack Query/Zustand, integração geral, categorias e preparação do Back4App |
+| **Luiz** | Telas de acesso, cadastro e recuperação e integração das telas de autenticação |
+| **Suellen** | Telas, formulários, lista e hooks do CRUD de processos, edição/exclusão, movimentações e seeds |
+| **Esther** | Telas, formulários, hooks e cliente de providências e comentários |
+
+A integração substitui armazenamento em memória e proxy Python pelos endpoints Back4App, preservando commits das contribuições. Consulte Git e docs/evidencias/.
+
+## Testes
+
+Com site em http://127.0.0.1:3015 e contas de demonstração preparadas:
+
+~~~powershell
+node backend/testar-integracao.mjs
+node backend/testar-regras-cloud.mjs
+~~~
+
+Para outra URL configure AMBAR_TEST_URL antes do primeiro teste. Eles apagam apenas seus próprios registros temporários. Relatórios ficam em output/, fora do Git. Em 27/11/2026 passaram 24 verificações de API e 6 de regras diretas.
+
+O pedido de recuperação foi aceito pelo Back4App. **A chegada do e-mail e a redefinição completa ainda precisam de teste com uma caixa real.**
+
+## Publicação e entrega
+
+Vercel: Root Directory **frontend**, preset Next.js e variáveis privadas BACK4APP_SERVER_URL, BACK4APP_APP_ID e BACK4APP_REST_KEY. **Não publique BACK4APP_MASTER_KEY.** Faça redeploy após alterar variáveis.
+
+Veja [requisitos](REQUISITOS.md), [guia da entrega](docs/ENTREGA-FINAL.md) e [roteiro do vídeo](docs/ROTEIRO-VIDEO.md). Documentos antigos registram seu estado na data e podem citar pendências já resolvidas.
+
+Todos devem enviar no Teams: repositório, site Vercel, YouTube com áudio até três minutos e PDF com requisitos e contribuições. Código não substitui o vídeo nem o envio individual.

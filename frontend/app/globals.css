@@ -78,3 +78,11 @@ a:focus-visible,button:focus-visible,select:focus-visible { outline:2px solid #9
 .office-casebook button,.office-report .secondary { transition:background .18s ease; }
 @media(max-width:700px){ .home-photo { min-height:230px; } .home-steps { grid-template-columns:1fr; } .dashboard .filters { flex-wrap:wrap; } }
 @media(prefers-reduced-motion:reduce){ .office-casebook button,.office-report .secondary { transition:none; } }
+.reference-grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:30px; }
+.reference-grid li { padding:24px; background:#fffcf5; border:1px solid #dbd7c8; border-top:3px solid #a98c56; }
+.reference-grid h2 { font:26px Georgia,serif; margin:0 0 12px; }
+.reference-grid small { display:block; margin-top:20px; color:#686e63; font-size:11px; }
+header nav { flex-wrap:wrap; gap:15px; }
+textarea,select { font:inherit; color:inherit; }
+form input,form textarea,form select { max-width:100%; width:100%; }
+button:disabled { opacity:.6; cursor:wait; }

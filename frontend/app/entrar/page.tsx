@@ -11,14 +11,19 @@ export default function EntrarPage() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [aviso, setAviso] = useState('');
+  const [ocupado, setOcupado] = useState(false);
 
   async function aoEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (ocupado) return;
+    setOcupado(true);
+    setAviso('');
     try {
       await office<{ status: string }>('conta/login', { email, senha });
       window.location.assign('/escritorio');
     } catch (error) {
       setAviso(error instanceof Error ? error.message : 'Não foi possível completar a operação.');
+      setOcupado(false);
     }
   }
 
@@ -26,7 +31,7 @@ export default function EntrarPage() {
     <main id="conteudo" className={styles.page}>
       <AccessAside />
       <section className={styles.card}>
-        <p className="eyebrow">NOVA CONTA</p>
+        <p className="eyebrow">ACESSO AO CADERNO</p>
         <h1>Entrar</h1>
         <p className={styles.intro}>
           Use seu e-mail e senha para acessar o caderno.
@@ -57,8 +62,8 @@ export default function EntrarPage() {
             />
           </div>
 
-          <button className={styles.submit} type="submit">
-            Entrar <span aria-hidden="true">↗</span>
+          <button className={styles.submit} type="submit" disabled={ocupado}>
+            {ocupado ? 'Entrando…' : 'Entrar'} <span aria-hidden="true">↗</span>
           </button>
         </form>
 

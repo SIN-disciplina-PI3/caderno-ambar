@@ -1,17 +1,24 @@
-# Requisitos — sem implementação presumida
+# Requisitos da entrega
 
-- [ ] React/Next com CSS profissional e links Next Router.
-- [ ] Pelo menos uma tela e contribuição real de front-end por pessoa.
-- [ ] TanStack Query ou SWR em uso (escolha proposta: TanStack Query).
-- [ ] Estado global em uso (escolha proposta: Zustand para filtros/preferências).
-- [ ] Login, logout, esqueci minha senha e redefinição com Back4App.
-- [ ] CRUD completo persistente de processos.
-- [ ] CRUD completo persistente de providências.
-- [ ] Entidades adicionais de exibição conforme divisão e aceitação do professor.
-- [ ] Pelo menos dois objetos fictícios de cada entidade no banco.
-- [ ] Permissões e relações validadas; dados persistem após recarregar.
-- [ ] GitHub com quatro nomes no README e commits reais dos quatro.
-- [ ] Site público no Vercel ligado ao back-end.
-- [ ] YouTube público/não listado, áudio e até 3 minutos; mostrar CRUD e resultado no banco.
-- [ ] PDF explicita requisitos implementados/pendentes e contribuição de cada pessoa.
-- [ ] Entrega individual no Teams e apresentação de todos.
+Revisão de 27/11/2026. Marcação indica implementação verificada, não envio no Teams.
+
+- [x] Next.js/React, CSS e Next Link/Router.
+- [x] Telas e commits reais de Luiz, Suellen, Victor e Esther integrados.
+- [x] TanStack Query para dados e mutations.
+- [x] Zustand para busca/filtros.
+- [x] Cadastro, login e logout Back4App.
+- [x] Solicitação de recuperação aceita pelo Back4App.
+- [ ] Confirmar chegada do e-mail e redefinição com caixa real.
+- [x] CRUD persistente de Processo.
+- [x] CRUD persistente de Providencia.
+- [x] Exibição de Categoria, Responsavel, Movimentacao e Comentario.
+- [x] Dois objetos fictícios por cada uma das seis entidades.
+- [x] ACL, CLP e Cloud Code com validação e testes de acesso cruzado.
+- [x] README com quatro nomes e ferramentas.
+- [ ] Publicação Vercel desta integração confirmada.
+- [ ] Vídeo YouTube público/não listado, áudio, até três minutos, CRUD e resultado no banco.
+- [ ] PDF explicita requisitos implementados/pendentes e contribuição individual.
+- [ ] Cada integrante enviou os quatro itens no Teams.
+- [ ] Todos participaram da apresentação.
+
+Sem DataJud nesta versão, sem prazo jurídico automático e sem carteira compartilhada. Categorias, responsáveis e movimentações são referências de leitura. Prazo de providência é preenchido manualmente.

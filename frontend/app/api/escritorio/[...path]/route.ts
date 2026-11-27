@@ -1,30 +1,41 @@
-const origin = process.env.AMBAR_BACKEND_URL ?? "http://127.0.0.1:8095";
-const allowed = /^(conta(?:\/(?:cadastro|login|sair|recuperar|redefinir))?|contexto|organizacao\/nome|casos(?:\/\d+\/(?:detalhe|historico|consultar|avancar-demo))?|demonstracao)$/;
-
-async function forward(request: Request, context: { params: Promise<{ path: string[] }> }) {
-  const path = (await context.params).path.join("/");
-  if (!allowed.test(path)) return new Response(null, { status: 404 });
-  const url = new URL(request.url);
-  const post = request.method === "POST";
-  if (post && (request.headers.get("sec-fetch-site") === "cross-site" ||
-    (request.headers.has("origin") && request.headers.get("origin") !== url.origin))) {
-    return Response.json({ erro: "Origem recusada." }, { status: 403 });
-  }
+import { cookies } from "next/headers";
+import { BackendError, checkOrigin, errorResponse, jsonBody, parse, saveSession, session, type ParseObject } from "../../../../lib/back4app-server";
+async function handle(request: Request, context: { params: Promise<{ path: string[] }> }) {
   try {
-    const upstream = await fetch(new URL("/api/" + path + url.search, origin), {
-      method: request.method,
-      headers: { Cookie: request.headers.get("cookie") ?? "", ...(post ? { "Content-Type": "application/json" } : {}) },
-      body: post ? await request.text() : undefined,
-      cache: "no-store",
-      signal: AbortSignal.timeout(20000),
-      redirect: "error",
-    });
-    const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
-    for (const cookie of upstream.headers.getSetCookie()) headers.append("Set-Cookie", cookie);
-    return new Response(upstream.body, { status: upstream.status, headers });
-  } catch {
-    return Response.json({ erro: "Serviço do escritório indisponível." }, { status: 503 });
-  }
+    const path = (await context.params).path.join("/");
+    if (request.method === "POST") checkOrigin(request);
+    const data = request.method === "POST" ? await jsonBody(request) : {};
+    if (["conta/login", "conta/cadastro", "conta/recuperar"].includes(path) && request.method === "POST") {
+      const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new BackendError(400, "Informe um e-mail válido.");
+      if (path === "conta/recuperar") {
+        try { await parse("requestPasswordReset", "POST", { email }); }
+        catch (error) { if (!(error instanceof BackendError && error.status === 404)) throw error; }
+        return Response.json({ status: "Se houver uma conta para este e-mail, você receberá as instruções de recuperação. Confira também o spam." });
+      }
+      if (typeof data.senha !== "string" || data.senha.length < (path === "conta/cadastro" ? 10 : 1) || data.senha.length > 128) throw new BackendError(400, "Confira sua senha (10 a 128 caracteres no cadastro).");
+      const user = await parse<ParseObject>(path === "conta/login" ? "login" : "users", "POST", {
+        username: email, password: data.senha,
+        ...(path === "conta/cadastro" ? { email, nome: String(data.nome || "").trim().slice(0,120), empresa: String(data.empresa || "Meu escritório").trim().slice(0,120) } : {}),
+      });
+      await saveSession(user.sessionToken);
+      return Response.json({ status: "Acesso realizado.", usuario: { nome: user.nome, email: user.email } });
+    }
+    if (path === "conta/sair" && request.method === "POST") {
+      const token = (await cookies()).get("ambar-session")?.value;
+      try { if (token) await parse("logout", "POST", {}, token); } finally { (await cookies()).delete("ambar-session"); }
+      return Response.json({ status: "Sessão encerrada." });
+    }
+    const { user, token } = await session();
+    if (path === "conta") return Response.json({ objectId: user.objectId, nome: user.nome, email: user.email, empresa: user.empresa });
+    if (path === "contexto") return Response.json([{ id: user.objectId, nome: user.empresa || "Meu escritório" }]);
+    if (path === "organizacao/nome" && request.method === "POST") {
+      if (typeof data.nome !== "string" || !data.nome.trim()) throw new BackendError(400, "Informe o nome do escritório.");
+      await parse(`users/${user.objectId}`, "PUT", { empresa: data.nome.trim().slice(0,120) }, token);
+      return Response.json({ status: "Escritório atualizado." });
+    }
+    throw new BackendError(404, "Rota não encontrada.");
+  } catch (error) { return errorResponse(error); }
 }
-export const GET = forward;
-export const POST = forward;
+export const GET = handle;
+export const POST = handle;
