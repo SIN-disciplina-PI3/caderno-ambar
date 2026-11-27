@@ -4,6 +4,10 @@ Aplicação acadêmica para cadastrar processos, organizar providências e regis
 
 **Equipe: Luiz, Suellen, Victor e Esther.**
 
+**Site publicado:** https://caderno-ambar-pi3.vercel.app
+
+**Integração para revisão:** https://github.com/SIN-disciplina-PI3/caderno-ambar/pull/5
+
 ![Escritório com dados fictícios persistidos no Back4App](docs/imagens/escritorio.jpg)
 
 ## Funcionalidades
@@ -98,6 +102,14 @@ O pedido de recuperação foi aceito pelo Back4App. **A chegada do e-mail e a re
 ## Publicação e entrega
 
 Vercel: Root Directory **frontend**, preset Next.js e variáveis privadas BACK4APP_SERVER_URL, BACK4APP_APP_ID e BACK4APP_REST_KEY. **Não publique BACK4APP_MASTER_KEY.** Faça redeploy após alterar variáveis.
+
+A publicação atual usa envio direto pela CLI, porque a importação do repositório da organização privada exige Pro no painel. Nenhuma cópia pessoal do repositório foi criada. Nesse modo, execute dentro de frontend:
+
+~~~powershell
+npx vercel deploy --prod --yes --project caderno-ambar-pi3 --scope atlasaquis-projects
+~~~
+
+O projeto Vercel recebe frontend como raiz do envio (Root Directory ponto). Push no GitHub não publica automaticamente nesse modo. O arquivo frontend/vercel.json fixa o preset Next.js. A configuração privada .env.local é excluída do envio e os três valores necessários já estão cadastrados como segredos de servidor no Vercel.
 
 Veja [requisitos](REQUISITOS.md), [guia da entrega](docs/ENTREGA-FINAL.md) e [roteiro do vídeo](docs/ROTEIRO-VIDEO.md). Documentos antigos registram seu estado na data e podem citar pendências já resolvidas.
 

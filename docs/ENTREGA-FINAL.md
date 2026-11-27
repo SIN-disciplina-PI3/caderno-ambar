@@ -26,6 +26,16 @@ Processo: número, título, descrição e situação. Providencia: título, desc
 
 ## Vercel
 
+Publicado: https://caderno-ambar-pi3.vercel.app. A versão pública passou nos 24 testes de integração. PR da integração: https://github.com/SIN-disciplina-PI3/caderno-ambar/pull/5.
+
+A publicação ocorreu pela CLI, sem conectar a organização privada ao Vercel e sem criar cópia pessoal. Nesse modo, a raiz enviada é a própria pasta frontend. Para atualizar, execute o comando abaixo dentro dela. O GitHub continua recebendo os commits, mas não dispara publicação automática.
+
+~~~powershell
+npx vercel deploy --prod --yes --project caderno-ambar-pi3 --scope atlasaquis-projects
+~~~
+
+Para uma futura importação Git, a configuração seria:
+
 - Repositório: SIN-disciplina-PI3/caderno-ambar.
 - Root Directory: frontend. Preset: Next.js.
 - Instalação: npm ci. Build: npm run build.

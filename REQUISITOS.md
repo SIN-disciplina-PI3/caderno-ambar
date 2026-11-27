@@ -15,7 +15,7 @@ Revisão de 27/11/2026. Marcação indica implementação verificada, não envio
 - [x] Dois objetos fictícios por cada uma das seis entidades.
 - [x] ACL, CLP e Cloud Code com validação e testes de acesso cruzado.
 - [x] README com quatro nomes e ferramentas.
-- [ ] Publicação Vercel desta integração confirmada.
+- [x] Publicação Vercel confirmada em https://caderno-ambar-pi3.vercel.app, com login e dados do Back4App.
 - [ ] Vídeo YouTube público/não listado, áudio, até três minutos, CRUD e resultado no banco.
 - [x] PDF explicita requisitos implementados/pendentes e contribuição individual, em docs/entrega/.
 - [ ] Cada integrante enviou os quatro itens no Teams.
