@@ -4,6 +4,8 @@ Aplicação acadêmica para cadastrar processos, organizar providências e regis
 
 **Equipe: Luiz, Suellen, Victor e Esther.**
 
+![Escritório com dados fictícios persistidos no Back4App](docs/imagens/escritorio.jpg)
+
 ## Funcionalidades
 
 - Cadastro, login, logout e solicitação de recuperação de senha pelo Parse/Back4App.
@@ -98,5 +100,7 @@ O pedido de recuperação foi aceito pelo Back4App. **A chegada do e-mail e a re
 Vercel: Root Directory **frontend**, preset Next.js e variáveis privadas BACK4APP_SERVER_URL, BACK4APP_APP_ID e BACK4APP_REST_KEY. **Não publique BACK4APP_MASTER_KEY.** Faça redeploy após alterar variáveis.
 
 Veja [requisitos](REQUISITOS.md), [guia da entrega](docs/ENTREGA-FINAL.md) e [roteiro do vídeo](docs/ROTEIRO-VIDEO.md). Documentos antigos registram seu estado na data e podem citar pendências já resolvidas.
+
+[Baixar apresentação em PDF](docs/entrega/Caderno-Ambar-Apresentacao-Final.pdf), com requisitos, contribuições e pendências da versão.
 
 Todos devem enviar no Teams: repositório, site Vercel, YouTube com áudio até três minutos e PDF com requisitos e contribuições. Código não substitui o vídeo nem o envio individual.

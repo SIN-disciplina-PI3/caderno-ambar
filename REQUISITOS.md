@@ -17,7 +17,7 @@ Revisão de 27/11/2026. Marcação indica implementação verificada, não envio
 - [x] README com quatro nomes e ferramentas.
 - [ ] Publicação Vercel desta integração confirmada.
 - [ ] Vídeo YouTube público/não listado, áudio, até três minutos, CRUD e resultado no banco.
-- [ ] PDF explicita requisitos implementados/pendentes e contribuição individual.
+- [x] PDF explicita requisitos implementados/pendentes e contribuição individual, em docs/entrega/.
 - [ ] Cada integrante enviou os quatro itens no Teams.
 - [ ] Todos participaram da apresentação.
 
