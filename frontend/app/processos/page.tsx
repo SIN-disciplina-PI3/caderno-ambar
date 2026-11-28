@@ -6,10 +6,12 @@ export default function ProcessosPage() {
     return (
         <main id="conteudo" className={styles.pagina}>
             <p className="eyebrow">CARTEIRA DE PROCESSOS</p>
-            <h1>Processos</h1>
-            <Link className={styles.linkAcao} href="/processos/novo">
-                + Novo processo
-            </Link>
+            <div className={styles.topo}>
+                <h1>Processos</h1>
+                <Link className={styles.botao} href="/processos/novo">
+                    Novo processo
+                </Link>
+            </div>
             <ListaProcessos />
         </main>
     );
