@@ -4,18 +4,13 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { requisicao } from "../../lib/back4app";
-import { campos, revisoes, situacoes, limitePdf, type Campo, type Documento, type Evento } from "./modelo";
+import { campos, grupos, revisoes, situacoes, limitePdf, type Campo, type Documento, type Evento } from "./modelo";
 import s from "./processos.module.css";
 
 type Valores = Record<Campo, string>;
 type Ficha = { valores: Valores; atualizado: string; historico: Evento[]; documentos: Documento[];
   providencias: {id:string; titulo:string; prazo?:string; status:string}[] };
 const data = (value?: string) => value ? new Date(value.length === 10 ? value + "T12:00:00" : value).toLocaleString("pt-BR", value.length === 10 ? {dateStyle:"short"} : {dateStyle:"short",timeStyle:"short"}) : "Sem prazo";
-const grupos: {titulo:string; campos:Campo[]}[] = [
-  { titulo:"Dados do processo", campos:["numero","titulo","descricao","categoria","partes","numeroJudicial","orgao"] },
-  { titulo:"Acompanhamento", campos:["status","responsavel","providenciaId","proximaAcao","prazo"] },
-  { titulo:"Revisão interna", campos:["revisao","revisor","notaRevisao"] },
-];
 function Timeline({eventos}: {eventos: Evento[]}) {
   return <ol className={s.timeline}>{eventos.map(e => <li key={e.id}>
     <small>{data(e.data)}{e.autor && " · " + e.autor}</small>
@@ -185,4 +180,3 @@ function EditorDocumento({doc,ocupado,cancelar,enviar}: {
     <div className={s.acoes}><button className={s.botao} disabled={ocupado || enviando}>{enviando ? "Salvando documento…" : "Salvar documento"}</button><button type="button" className={s.botaoSecundario} disabled={enviando} onClick={cancelar}>Cancelar</button></div>
   </form>;
 }
-

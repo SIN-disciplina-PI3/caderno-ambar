@@ -13,3 +13,8 @@ export type Documento = { id: string; titulo: string; tipo: string; descricao: s
 export type Versao = { id: string; nome: string; data: string; autor: string; tamanho: number };
 export const limitePdf = 48 * 1024;
 
+export const grupos: {titulo:string; campos:Campo[]}[] = [
+  { titulo:"Dados do processo", campos:["numero","titulo","descricao","categoria","partes","numeroJudicial","orgao"] },
+  { titulo:"Acompanhamento", campos:["status","responsavel","providenciaId","proximaAcao","prazo"] },
+  { titulo:"Revisão interna", campos:["revisao","revisor","notaRevisao"] },
+];

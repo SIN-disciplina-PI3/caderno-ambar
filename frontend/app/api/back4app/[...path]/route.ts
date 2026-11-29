@@ -11,6 +11,16 @@ const lerHistorico = (valor: unknown): Evento[] => {
 };
 const encode = (value: unknown) => encodeURIComponent(JSON.stringify(value));
 
+const texto = (valor: unknown, max = 160) => {
+        if (typeof valor !== "string" || valor.trim().length > max) throw new BackendError(400, "Confira o tamanho e o formato dos campos.");
+        return valor.trim();
+      };
+function versaoPdf(arquivo: { base64?: unknown; nome?: unknown }, evento: Evento) {
+  const base64 = texto(arquivo.base64, 4 * Math.ceil(limitePdf / 3));
+  const bytes = Buffer.from(base64, "base64");
+  if (bytes.length > limitePdf || bytes.toString("base64") !== base64 || bytes.subarray(0,5).toString() !== "%PDF-") throw new BackendError(400, "Envie um PDF válido de até 48 KB.");
+  return { id: crypto.randomUUID(), nome: texto(arquivo.nome), data: evento.data, autor: evento.autor, tamanho: bytes.length, base64 };
+}
 async function handle(request: Request, context: { params: Promise<{ path: string[] }> }) {
   try {
     if (request.method !== "GET") checkOrigin(request);
@@ -47,7 +57,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
       if (request.method === "GET") {
         const [mov, prov] = await Promise.all([relacionados("Movimentacao"), relacionados("Providencia")]);
         const historico = [
-          { id: "criacao", titulo: "Processo cadastrado", data: processo.createdAt, autor: "" },
+          ...(eventos.some(evento => evento.titulo === "Processo cadastrado") ? [] : [{ id: "criacao", titulo: "Processo cadastrado", data: processo.createdAt, autor: "" }]),
           ...mov.results.map(m => ({ id: m.objectId, titulo: m.titulo, data: m.data?.iso ?? m.createdAt, autor: "", descricao: m.descricao })),
           ...eventos,
         ].sort((a,b) => String(b.data).localeCompare(String(a.data)));
@@ -57,10 +67,6 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
       if (request.method !== "PUT") throw new BackendError(405, "Método não permitido.");
       const input = await jsonBody(request, 80_000);
       if (input.atualizado !== processo.updatedAt) throw new BackendError(409, "O processo foi atualizado. Recarregue a ficha antes de salvar.");
-      const texto = (valor: unknown, max = 160) => {
-        if (typeof valor !== "string" || valor.trim().length > max) throw new BackendError(400, "Confira o tamanho e o formato dos campos.");
-        return valor.trim();
-      };
       const patch: Record<string, unknown> = {};
       const evento: Evento = { id: crypto.randomUUID(), titulo: "Processo atualizado", data: new Date().toISOString(), autor: user.nome || user.username };
       if (input.valores) {
@@ -83,10 +89,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
           revisao: texto(dados.revisao), nota: texto(dados.nota, 1000), versoes: [...(anterior?.versoes ?? [])] };
         if (!doc.titulo || !revisoes.some(s => s === doc.revisao)) throw new BackendError(400, "Informe um título e um status de revisão.");
         if (dados.arquivo) {
-          const base64 = texto(dados.arquivo.base64, 4 * Math.ceil(limitePdf / 3));
-          const bytes = Buffer.from(base64, "base64");
-          if (bytes.length > limitePdf || bytes.toString("base64") !== base64 || bytes.subarray(0,5).toString() !== "%PDF-") throw new BackendError(400, "Envie um PDF válido de até 48 KB.");
-          doc.versoes.push({ id: crypto.randomUUID(), nome: texto(dados.arquivo.nome), data: evento.data, autor: evento.autor, tamanho: bytes.length, base64 });
+          doc.versoes.push(versaoPdf(dados.arquivo, evento));
           doc.revisao = "Aguardando revisão";
         }
         if (!doc.versoes.length) throw new BackendError(400, "Selecione o PDF.");
@@ -147,7 +150,8 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
     }
     if (request.method !== "POST" && request.method !== "PUT") throw new BackendError(405, "Método não permitido.");
     if (request.method === "PUT" && !id || request.method === "POST" && id) throw new BackendError(400, "Operação inválida.");
-    const input = await jsonBody(request);
+    const criandoProcesso = name === "Processo" && request.method === "POST";
+    const input = await jsonBody(request, criandoProcesso ? 80_000 : undefined);
     const body: Record<string, unknown> = {};
     for (const field of fields[name]) if (input[field] !== undefined) body[field] = input[field];
     const required = name === "Processo" ? ["titulo", "numero"] : name === "Comentario" ? ["texto"] : ["titulo"];
@@ -170,6 +174,28 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
       body.prazo = { __type: "Date", iso: new Date(iso).toISOString() };
     }
     if (!id) { body.dono = pointer("_User", user.objectId); body.ACL = ownerACL(user.objectId); if (name === "Comentario") body.autor = pointer("_User", user.objectId); }
+    if (criandoProcesso) {
+      const ficha: Record<string,string> = {};
+      for (const campo of Object.keys(campos) as Campo[]) {
+        if (!["numero","titulo","descricao","status","providenciaId"].includes(campo) && Object.hasOwn(input, campo)) {
+          ficha[campo] = texto(input[campo], campo === "notaRevisao" ? 3000 : 160);
+        }
+      }
+      if (ficha.revisao && !revisoes.some(item => item === ficha.revisao)) throw new BackendError(400, "Status da revisão inválido.");
+      if (ficha.prazo && (!/^\d{4}-\d{2}-\d{2}$/.test(ficha.prazo) || Number.isNaN(Date.parse(ficha.prazo)) || new Date(ficha.prazo).toISOString().slice(0,10) !== ficha.prazo)) throw new BackendError(400, "Prazo inválido.");
+      const evento: Evento = {id:crypto.randomUUID(),titulo:"Processo cadastrado",data:new Date().toISOString(),autor:user.nome || user.username};
+      const historico = [evento];
+      body.ficha = ficha;
+      if (input.documento) {
+        const { titulo, tipo, descricao, arquivo } = input.documento;
+        const docEvento: Evento = {...evento,id:crypto.randomUUID(),titulo:"Documento anexado",documentoId:crypto.randomUUID(),descricao:texto(titulo)};
+        if (!docEvento.descricao || !arquivo) throw new BackendError(400, "Informe o título e o PDF do documento.");
+        body.anexosProcesso = [{id:docEvento.documentoId,titulo:docEvento.descricao,tipo:texto(tipo ?? ""),descricao:texto(descricao ?? "",1000),
+          nota:"",revisao:revisoes[1],versoes:[versaoPdf(arquivo,docEvento)]}];
+        historico.push(docEvento);
+      }
+      body.historico = JSON.stringify(historico);
+    }
     if (name === "Processo" && original) {
       const mudancas = (["numero","titulo","descricao","status"] as const).filter(c => body[c] !== undefined && body[c] !== (original[c] ?? "")).map(c => ({
         campo: campos[c], anterior: String(original[c] ?? ""), novo: String(body[c]),
