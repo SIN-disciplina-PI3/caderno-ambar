@@ -116,3 +116,16 @@ Veja [requisitos](REQUISITOS.md), [guia da entrega](docs/ENTREGA-FINAL.md) e [ro
 [Baixar apresentação em PDF](docs/entrega/Caderno-Ambar-Apresentacao-Final.pdf), com requisitos, contribuições e pendências da versão.
 
 Todos devem enviar no Teams: repositório, site Vercel, YouTube com áudio até três minutos e PDF com requisitos e contribuições. Código não substitui o vídeo nem o envio individual.
+
+### Ficha de processos e PDF de demonstração
+
+Antes de publicar esta versão em um banco existente, execute
+`node backend/preparar-back4app.mjs --somente-schema` a partir da raiz, com
+`frontend/.env.local` configurado localmente com as chaves administrativas.
+O comando aplica a configuração das classes do projeto e adiciona os campos da
+ficha, dos documentos e do histórico ao esquema de Processo, sem executar as
+rotinas de contas e registros de demonstração.
+
+Os PDFs ficam dentro do registro protegido pela sessão e pela ACL do processo.
+Esta implementação acadêmica aceita até 48 KB por versão e limita o conjunto
+serializado de anexos a 96 KB por processo. Use somente PDFs fictícios pequenos.

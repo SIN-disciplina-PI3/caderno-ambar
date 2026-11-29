@@ -46,10 +46,10 @@ export function checkOrigin(request: Request) {
   try { originHost = origin ? new URL(origin).host : undefined; } catch { throw new BackendError(403, "Origem recusada."); }
   if (request.headers.get("sec-fetch-site") === "cross-site" || originHost && originHost !== request.headers.get("host")) throw new BackendError(403, "Origem recusada.");
 }
-export async function jsonBody(request: Request): Promise<Record<string, any>> {
+export async function jsonBody(request: Request, limite = 16000): Promise<Record<string, any>> {
   if (!request.headers.get("content-type")?.startsWith("application/json")) throw new BackendError(415, "Envie dados em JSON.");
   const raw = await request.text();
-  if (raw.length > 16000) throw new BackendError(413, "Dados acima do limite.");
+  if (raw.length > limite) throw new BackendError(413, "Dados acima do limite.");
   try { const data = JSON.parse(raw); if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error(); return data; }
   catch { throw new BackendError(400, "Dados inválidos."); }
 }

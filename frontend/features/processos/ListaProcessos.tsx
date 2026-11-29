@@ -27,6 +27,7 @@ export default function ListaProcessos() {
                             <span className={styles.status}>{p.status}</span>
                         </div>
                         <div className={styles.acoes}>
+                            <Link className={styles.botaoSecundario} href={`/processos/${p.id}`}>Ver processo</Link>
                             <Link
                                 className={styles.botaoSecundario}
                                 href={`/processos/${p.id}/editar`}
