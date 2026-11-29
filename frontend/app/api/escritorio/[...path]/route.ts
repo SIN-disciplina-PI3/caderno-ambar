@@ -23,7 +23,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
     }
     if (path === "conta/sair" && request.method === "POST") {
       const token = (await cookies()).get("ambar-session")?.value;
-      try { if (token) await parse("logout", "POST", {}, token); } finally { (await cookies()).delete("ambar-session"); }
+      try { if (token) await parse("logout", "POST", {}, token); } catch (error) { if (!(error instanceof BackendError && error.status === 401)) throw error; } finally { (await cookies()).delete("ambar-session"); }
       return Response.json({ status: "Sessão encerrada." });
     }
     const { user, token } = await session();
