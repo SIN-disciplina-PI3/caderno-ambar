@@ -3,6 +3,12 @@ import { BackendError, checkOrigin, errorResponse, jsonBody, ownerACL, parse, po
 
 const classes = new Set(["Processo", "Providencia", "Categoria", "Responsavel", "Movimentacao", "Comentario"]);
 const fields: Record<string, string[]> = { Processo: ["numero", "titulo", "status", "descricao"], Providencia: ["titulo", "descricao", "status", "prazo", "processo"], Comentario: ["texto", "providencia"] };
+const lerHistorico = (valor: unknown): Evento[] => {
+  if (Array.isArray(valor)) return valor;
+  if (typeof valor !== "string" || !valor) return [];
+  const eventos: unknown = JSON.parse(valor);
+  return Array.isArray(eventos) ? eventos : [];
+};
 const encode = (value: unknown) => encodeURIComponent(JSON.stringify(value));
 
 async function handle(request: Request, context: { params: Promise<{ path: string[] }> }) {
@@ -19,8 +25,8 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
       type Arquivo = Versao & { base64: string };
       type Anexo = Omit<Documento, "versoes"> & { versoes: Arquivo[] };
       const ficha = (processo.ficha ?? {}) as Partial<Record<Campo, string>>;
-      const documentos = (processo.documentos ?? []) as Anexo[];
-      const eventos = (processo.historico ?? []) as Evento[];
+      const documentos = (processo.anexosProcesso ?? []) as Anexo[];
+      const eventos = lerHistorico(processo.historico);
       const valores = Object.fromEntries(Object.keys(campos).map(campo => [campo, String(
         ["numero", "titulo", "descricao", "status"].includes(campo) ? processo[campo] ?? "" :
           ficha[campo as Campo] ?? (campo === "revisao" ? revisoes[0] : "")
@@ -84,8 +90,8 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
           doc.revisao = "Aguardando revisão";
         }
         if (!doc.versoes.length) throw new BackendError(400, "Selecione o PDF.");
-        patch.documentos = [...documentos.filter(d => d.id !== doc.id), doc];
-        if (Buffer.byteLength(JSON.stringify(patch.documentos)) > 96_000) throw new BackendError(400, "Este processo atingiu o espaço disponível para documentos.");
+        patch.anexosProcesso = [...documentos.filter(d => d.id !== doc.id), doc];
+        if (Buffer.byteLength(JSON.stringify(patch.anexosProcesso)) > 96_000) throw new BackendError(400, "Este processo atingiu o espaço disponível para documentos.");
         evento.titulo = !anterior ? "Documento anexado" : dados.arquivo ? "Nova versão anexada" : "Documento atualizado";
         evento.descricao = doc.titulo;
         evento.documentoId = doc.id;
@@ -94,7 +100,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
         })) : [];
         if (anterior && !dados.arquivo && !evento.mudancas.length) return Response.json({ status: "Nenhuma alteração." });
       } else throw new BackendError(400, "Informe o que deseja salvar.");
-      patch.historico = { __op: "Add", objects: [evento] };
+      patch.historico = JSON.stringify([...eventos, evento]);
       await parse("classes/Processo/" + id, "PUT", patch, token);
       return Response.json({ status: "Alterações salvas." });
     }
@@ -111,7 +117,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
       if (id) {
         const item = original!;
         if (name === "Processo") {
-          const { documentos: _documentos, historico: _historico, ...publico } = item;
+          const { anexosProcesso: _anexos, documentos: _documentos, historico: _historico, ...publico } = item;
           return Response.json(publico, { headers: { "Cache-Control": "private, no-store" } });
         }
         return Response.json(item, { headers: { "Cache-Control": "no-store" } });
@@ -169,7 +175,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
         campo: campos[c], anterior: String(original[c] ?? ""), novo: String(body[c]),
       }));
       if (!mudancas.length) return Response.json({ status: "Nenhuma alteração." });
-      body.historico = { __op: "Add", objects: [{id:crypto.randomUUID(), titulo:"Processo atualizado", data:new Date().toISOString(), autor:user.nome || user.username, mudancas}] };
+      body.historico = JSON.stringify([...lerHistorico(original.historico), {id:crypto.randomUUID(), titulo:"Processo atualizado", data:new Date().toISOString(), autor:user.nome || user.username, mudancas}]);
     }
     return Response.json(await parse(path + (id ? `/${id}` : ""), request.method, body, token), { status: id ? 200 : 201 });
   } catch (error) { return errorResponse(error); }

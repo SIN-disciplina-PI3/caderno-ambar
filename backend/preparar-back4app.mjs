@@ -18,7 +18,7 @@ async function api(path,method='GET',body) {
 const ptr=(className,objectId)=>({__type:'Pointer',className,objectId});
 const query=o=>encodeURIComponent(JSON.stringify(o));
 const fields={
-  Processo:{ficha:{type:'Object'},documentos:{type:'Array'},historico:{type:'Array'},numero:{type:'String'},titulo:{type:'String'},status:{type:'String'},descricao:{type:'String'}},
+  Processo:{ficha:{type:'Object'},anexosProcesso:{type:'Array'},historico:{type:'String'},numero:{type:'String'},titulo:{type:'String'},status:{type:'String'},descricao:{type:'String'}},
   Providencia:{titulo:{type:'String'},descricao:{type:'String'},status:{type:'String'},prazo:{type:'Date'},processo:{type:'Pointer',targetClass:'Processo'}},
   Categoria:{nome:{type:'String'},descricao:{type:'String'}},
   Responsavel:{nome:{type:'String'},email:{type:'String'},descricao:{type:'String'}},
@@ -27,7 +27,7 @@ const fields={
 };
 for(const [name,definition] of Object.entries(fields)) {
   const schema={className:name,fields:{...definition,dono:{type:'Pointer',targetClass:'_User'},seedKey:{type:'String'}},classLevelPermissions:{find:{requiresAuthentication:true},get:{requiresAuthentication:true},create:{requiresAuthentication:true},update:{requiresAuthentication:true},delete:{requiresAuthentication:true},addField:{},count:{requiresAuthentication:true}}};
-  try {await api('schemas/'+name,'POST',schema);} catch(error) {if(error.code!==103)throw error; await api('schemas/'+name,'PUT',{...(name==='Processo'?{fields:{ficha:definition.ficha,documentos:definition.documentos,historico:definition.historico}}:{}),classLevelPermissions:schema.classLevelPermissions});}
+  try {await api('schemas/'+name,'POST',schema);} catch(error) {if(error.code!==103)throw error; await api('schemas/'+name,'PUT',{...(name==='Processo'?{fields:{ficha:definition.ficha,anexosProcesso:definition.anexosProcesso,historico:definition.historico}}:{}),classLevelPermissions:schema.classLevelPermissions});}
   console.log('Schema e permissões:',name);
 }
 if (process.argv.includes('--somente-schema')) process.exit(0);
